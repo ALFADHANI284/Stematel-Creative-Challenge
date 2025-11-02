@@ -45,10 +45,7 @@ if (!empty($search)) {
 <body>
 
 <!-- Top Icons -->
-<div class="top-icons">
-    <i class="fas fa-moon mode-toggle"></i>
-    <a href="../../profile.php"><i class="fas fa-user-circle profile-icon"></i></a>
-</div>
+
 
 <!-- Sidebar -->
 <input type="checkbox" id="check">

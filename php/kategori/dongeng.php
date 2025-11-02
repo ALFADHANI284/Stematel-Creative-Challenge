@@ -30,10 +30,10 @@ if (!empty($search)) {
 <body>
 
 <!-- Icons di Pojok Kanan Atas -->
-<div class="top-icons">
+<!-- <div class="top-icons">
     <i class="fas fa-moon mode-toggle"></i>
     <a href="../profile.php"><i class="fas fa-user-circle profile-icon"></i></a>
-</div>
+</div> -->
 
 <!-- Sidebar -->
 <input type="checkbox" id="check">

@@ -236,3 +236,15 @@ body{
     margin-top: 10px;
     font-size: 14px;
 }
+
+.remember-me-group {
+    display: flex;
+    margin-right: 13rem;
+    align-items: left;
+    gap: 2px; /* jarak antara checkbox dan teks */
+     font-size: 14px;
+}
+
+.teks{
+    margin-top: 5px;
+}

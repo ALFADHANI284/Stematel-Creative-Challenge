@@ -8,7 +8,7 @@ if (!isset($_SESSION['user'])) {
 }
 
 $user = $_SESSION['user'];
-$photoPath = isset($user['profile_photo']) ? '../php/' . $user['profile_photo'] : '../image/default-profile.png';
+$photoPath = isset($user['profile_photo']) && $user['profile_photo'] ? '../php/' . $user['profile_photo'] : '../image/default-profile.png';
 ?>
 
 <!DOCTYPE html>
@@ -19,56 +19,16 @@ $photoPath = isset($user['profile_photo']) ? '../php/' . $user['profile_photo'] 
     <title>Pengaturan Profil</title>
     <link rel="stylesheet" href="../css/profile.css" />
     <style>
-        .profile-section {
-            margin-bottom: 25px;
-        }
-        .profile-section label {
-            font-weight: 500;
-            color: #666;
-            font-size: 14px;
-        }
-        .profile-section .value {
-            font-weight: 700;
-            font-size: 16px;
-            margin-top: 4px;
-        }
-        .profile-section .value a {
-            color: #007bff;
-            text-decoration: underline;
-            font-weight: normal;
-        }
-        .profile-section .value a:hover {
-            text-decoration: none;
-        }
-        .profile-header {
-            display: flex;
-            align-items: center;
-            gap: 20px;
-            margin-bottom: 30px;
-        }
-        .profile-photo {
-            width: 100px;
-            height: 100px;
-            border-radius: 50%;
-            background-size: cover;
-            background-position: center;
-            border: 3px solid #007bff;
-        }
-        .btn-upload {
-            background-color: transparent;
-            color: #007bff;
-            border: 1px solid #007bff;
-            padding: 8px 14px;
-            border-radius: 6px;
-            cursor: pointer;
-            font-size: 14px;
-            transition: all 0.3s ease;
-            display: inline-block;
-        }
-        .btn-upload:hover {
-            background-color: #007bff;
-            color: #fff;
-        }
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5); justify-content: center; align-items: center; z-index: 999; }
+        .modal-content { background: white; padding: 30px; border-radius: 12px; max-width: 400px; width: 90%; }
+        .modal-close { float: right; font-size: 20px; cursor: pointer; }
+        .profile-header { display: flex; align-items: center; gap: 20px; margin-bottom: 30px; }
+        .profile-photo { width: 100px; height: 100px; border-radius: 50%; background-size: cover; background-position: center; border: 3px solid #007bff; }
+        .btn-upload { color: #007bff; border: 1px solid #007bff; padding: 6px 10px; border-radius: 6px; cursor: pointer; }
+        .profile-section { margin-bottom: 20px; }
+        .profile-section label { font-weight: bold; color: #444; }
+        .profile-section .value { margin-top: 4px; font-weight: 600; font-size: 15px; }
+        .btn-logout { margin-top: 30px; background: #dc3545; color: white; border: none; padding: 10px 15px; border-radius: 6px; text-decoration: none; }
     </style>
 </head>
 <body>
@@ -76,21 +36,21 @@ $photoPath = isset($user['profile_photo']) ? '../php/' . $user['profile_photo'] 
     <h1>Pengaturan Profil</h1>
 
     <div class="profile-header">
-        <div class="profile-photo" id="profilePhoto" style="background-image: url('<?php echo $photoPath; ?>');"></div>
+        <div class="profile-photo" style="background-image: url('<?php echo $photoPath; ?>');"></div>
         <div>
             <form id="uploadPhotoForm" action="upload_photo.php" method="POST" enctype="multipart/form-data" style="display:none;">
-                <input type="file" name="profile_photo" id="profilePhotoInput" accept=".jpg,.jpeg,.png" />
+                <input type="file" name="profile_photo" accept=".jpg,.jpeg,.png" />
                 <button type="submit" class="btn">Upload Foto</button>
             </form>
-            <span class="btn-upload" id="btnChangePhoto">Ubah Foto Profil</span>
+            <span class="btn-upload" onclick="togglePhotoForm()">Ubah Foto Profil</span>
         </div>
     </div>
 
     <div class="profile-section">
         <label>Nama Lengkap</label>
         <div class="value">
-            <?php echo htmlspecialchars($user['fullname']); ?>
-            <a href="#" onclick="openEditModal('fullname', '<?php echo htmlspecialchars($user['fullname']); ?>')">✏️</a>
+            <?php echo isset($user['fullname']) ? htmlspecialchars($user['fullname']) : '-'; ?>
+            <a href="#" onclick="openEditModal('fullname', '<?php echo htmlspecialchars($user['fullname'] ?? ''); ?>')">✏️</a>
         </div>
     </div>
 
@@ -105,38 +65,24 @@ $photoPath = isset($user['profile_photo']) ? '../php/' . $user['profile_photo'] 
     </div>
 
     <div class="profile-section">
-        <label>Jenis Kelamin</label>
-        <div class="value">
-            <?php echo isset($user['gender']) && $user['gender'] ? $user['gender'] : '<a href="#">Pilih Jenis Kelamin</a>'; ?>
-        </div>
-    </div>
-
-    <div class="profile-section">
-        <label>Tanggal Lahir</label>
-        <div class="value">
-            <?php echo isset($user['birthdate']) && $user['birthdate'] ? $user['birthdate'] : '<a href="#">Pilih Tanggal Lahir</a>'; ?>
-        </div>
-    </div>
-
-    <div class="profile-section">
         <label>No. Telepon</label>
         <div class="value">
-            <?php echo isset($user['phone']) && $user['phone'] ? $user['phone'] : '<a href="#" onclick=\"openEditModal(\'phone\', \'\')\">Masukkan Nomor Telepon</a>'; ?>
+            <?php echo isset($user['phone']) ? htmlspecialchars($user['phone']) : '<a href="#" onclick="openEditModal(\'phone\', \'\')">Masukkan Nomor Telepon</a>'; ?>
             <?php if (!empty($user['phone'])): ?>
                 <a href="#" onclick="openEditModal('phone', '<?php echo htmlspecialchars($user['phone']); ?>')">✏️</a>
             <?php endif; ?>
         </div>
     </div>
 
-    <a href="logout.php" class="btn btn-logout">Logout</a>
+    <a href="logout.php" class="btn-logout">Logout</a>
 </div>
 
-<!-- Modal Edit Field -->
+<!-- Modal Edit -->
 <div id="editFieldModal" class="modal">
     <div class="modal-content">
-        <span class="modal-close" id="closeEditFieldModal">&times;</span>
+        <span class="modal-close" onclick="closeEditModal()">&times;</span>
         <h2 id="editFieldTitle">Edit</h2>
-        <form id="editFieldForm" method="POST" action="update_field.php">
+        <form method="POST" action="update_field.php">
             <input type="hidden" name="field" id="fieldName" />
             <div class="form-group">
                 <input type="text" name="value" id="fieldValue" required />
@@ -146,10 +92,10 @@ $photoPath = isset($user['profile_photo']) ? '../php/' . $user['profile_photo'] 
     </div>
 </div>
 
-<!-- Modal Ubah Password -->
+<!-- Modal Password -->
 <div id="passwordModal" class="modal">
     <div class="modal-content">
-        <span class="modal-close" id="closePasswordModal">&times;</span>
+        <span class="modal-close" onclick="closePasswordModal()">&times;</span>
         <h2>Ubah Kata Sandi</h2>
         <form method="POST" action="update-password.php">
             <div class="form-group">
@@ -167,35 +113,35 @@ $photoPath = isset($user['profile_photo']) ? '../php/' . $user['profile_photo'] 
 </div>
 
 <script>
-    document.getElementById('btnChangePhoto').addEventListener('click', function () {
+    function togglePhotoForm() {
         const form = document.getElementById('uploadPhotoForm');
-        form.style.display = form.style.display === 'none' || form.style.display === '' ? 'block' : 'none';
-    });
-
-    function openEditModal(field, currentValue) {
-        document.getElementById('fieldName').value = field;
-        document.getElementById('fieldValue').value = currentValue;
-        document.getElementById('editFieldTitle').textContent = field === 'fullname' ? 'Ubah Nama Lengkap' : 'Ubah Nomor Telepon';
-        document.getElementById('editFieldModal').style.display = 'block';
+        form.style.display = form.style.display === 'block' ? 'none' : 'block';
     }
 
-    document.getElementById('closeEditFieldModal').addEventListener('click', function () {
+    function openEditModal(field, value) {
+        document.getElementById('fieldName').value = field;
+        document.getElementById('fieldValue').value = value;
+        document.getElementById('editFieldTitle').textContent = field === 'fullname' ? 'Ubah Nama Lengkap' : 'Ubah Nomor Telepon';
+        document.getElementById('editFieldModal').style.display = 'flex';
+    }
+
+    function closeEditModal() {
         document.getElementById('editFieldModal').style.display = 'none';
-    });
+    }
 
     function openPasswordModal() {
-        document.getElementById('passwordModal').style.display = 'block';
+        document.getElementById('passwordModal').style.display = 'flex';
     }
 
-    document.getElementById('closePasswordModal').addEventListener('click', function () {
+    function closePasswordModal() {
         document.getElementById('passwordModal').style.display = 'none';
-    });
+    }
 
-    window.addEventListener('click', function (event) {
+    window.onclick = function(event) {
         if (event.target.classList.contains('modal')) {
             event.target.style.display = 'none';
         }
-    });
+    };
 </script>
 </body>
 </html>

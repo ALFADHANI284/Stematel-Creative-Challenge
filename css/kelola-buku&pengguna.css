@@ -6,96 +6,223 @@
 
 body {
     font-family: 'Arial', sans-serif;
-    background-color: #f4f4f4; /* Latar belakang halaman */
-    color: #333; /* Warna teks */
+    background-color: #f4f4f4;
+    color: #333;
 }
 
-.add-book-section, .books-section, .edit-book-section, .users-section {
-    background-color: white; /* Latar belakang putih untuk setiap section */
-    border-radius: 8px; /* Sudut melengkung */
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); /* Bayangan */
-    margin-bottom: 20px; /* Jarak antar section */
-    padding: 20px; /* Padding di dalam section */
+.add-book-section,
+.books-section,
+.edit-book-section,
+.users-section {
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+    padding: 20px;
 }
 
-/* Form */
 form {
     display: flex;
-    flex-direction: column; /* Susun elemen secara vertikal */
+    flex-direction: column;
 }
 
-input[type="text"], input[type="file"], textarea, select {
+input[type="text"],
+input[type="file"],
+textarea,
+select {
     padding: 10px;
-    margin: 10px 0; /* Jarak antar input */
-    border: 1px solid #ccc; /* Border abu-abu */
-    border-radius: 4px; /* Sudut melengkung */
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 4px;
 }
 
 button {
-    background-color: #1B6DB2; /* Warna tombol */
-    color: white; /* Warna teks tombol */
-    border: none; /* Tanpa border */
-    padding: 10px; /* Padding tombol */
-    border-radius: 4px; /* Sudut melengkung */
-    cursor: pointer; /* Kursor pointer saat hover */
-    transition: background-color 0.3s; /* Transisi saat hover */
+    background-color: #1B6DB2;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s;
 }
 
 button:hover {
-    background-color: #0e4a7a; /* Warna saat hover */
+    background-color: #000000;
 }
 
-/* Tabel */
 table {
-    width: 100%; /* Lebar tabel penuh */
-    border-collapse: collapse; /* Menghilangkan jarak antar border */
+    margin-top: 1rem;
+    width: 100%;
+    border-collapse: collapse;
 }
 
-th, td {
-    padding: 10px; /* Padding di dalam sel */
-    border: 1px solid #ddd; /* Border sel */
-    text-align: left; /* Rata kiri */
+th,
+td {
+    padding: 10px;
+    border: 1px solid #ddd;
+    text-align: left;
 }
 
 th {
-    background-color: #1B6DB2; /* Warna latar belakang header tabel */
-    color: white; /* Warna teks header tabel */
+    background-color: #1B6DB2;
+    color: white;
 }
 
-/* Responsivitas */
-@media (max-width: 768px) {
-    .container {
-        padding: 10px; /* Padding lebih kecil di perangkat kecil */
-    }
-
-    input[type="text"], input[type="file"], textarea, select {
-        font-size: 14px; /* Ukuran font lebih kecil */
-    }
-
-    button {
-        font-size: 14px; /* Ukuran font tombol lebih kecil */
-    }
-}
-
-.a{
+.a {
     font-size: 1em;
     text-decoration: none;
     color: #1B6DB2;
 }
 
-.btn-tambah{
+.btn-tambah {
     text-decoration: none;
     color: #1B6DB2;
 }
 
-.judul{
+.judul {
     font-size: 3em;
     text-align: center;
 }
 
- img.cover-preview {
-            width: 80px;
-            height: 120px;
-            object-fit: cover;
-            border: 1px solid #ddd;
-        }
+img.cover-preview {
+    width: 80px;
+    height: 120px;
+    object-fit: cover;
+    border: 1px solid #ddd;
+}
+
+.btn-block,
+.btn-unblock,
+.btn-detail {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.btn-block {
+    background-color: rgb(255, 0, 0);
+    color: white;
+}
+
+.btn-block:hover {
+    background-color: #942626;
+}
+
+.btn-unblock {
+    background-color: green;
+    color: white;
+}
+
+.btn-detail {
+    background-color: #007bff;
+    color: white;
+}
+
+.btn-detail:hover {
+    background-color: #37597c;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 99;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.modal-content {
+    background: #fff;
+    margin: 10% auto;
+    padding: 20px;
+    width: 400px;
+    max-height: 80vh;
+    overflow-y: auto;
+    border-radius: 8px;
+    position: relative;
+}
+
+.close {
+    position: absolute;
+    right: 15px;
+    top: 10px;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+/* ===== RESPONSIVE TABLE ===== */
+@media (max-width: 768px) {
+    table,
+    thead,
+    tbody,
+    th,
+    td,
+    tr {
+        display: block;
+        width: 100%;
+    }
+
+    thead tr {
+        display: none;
+    }
+
+    td {
+        position: relative;
+        padding-left: 50%;
+        border: none;
+        border-bottom: 1px solid #ddd;
+    }
+
+    td::before {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        width: 45%;
+        white-space: nowrap;
+        font-weight: bold;
+        color: #333;
+    }
+
+    td:nth-of-type(1)::before {
+        content: "Username";
+    }
+
+    td:nth-of-type(2)::before {
+        content: "IP Address";
+    }
+
+    td:nth-of-type(3)::before {
+        content: "Buku yang Sedang Dibaca";
+    }
+
+    td:nth-of-type(4)::before {
+        content: "Buku yang Dipinjam";
+    }
+
+    td:nth-of-type(5)::before {
+        content: "Status";
+    }
+
+    td:nth-of-type(6)::before {
+        content: "Aksi";
+    }
+
+    .modal-content {
+        width: 90%;
+        margin-top: 30%;
+    }
+
+    button {
+        font-size: 14px;
+    }
+
+    input,
+    select,
+    textarea {
+        font-size: 14px;
+    }
+}

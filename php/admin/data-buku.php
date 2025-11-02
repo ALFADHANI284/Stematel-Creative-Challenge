@@ -30,6 +30,7 @@ $result_books = $conn->query($query_books);
             <th>Penulis</th>
             <th>Deskripsi</th>
             <th>Kategori</th>
+            <th>Sub Kategori</th>
             <th>File PDF</th>
             <th>stock</th>
             <th>Aksi</th>
@@ -47,7 +48,7 @@ $result_books = $conn->query($query_books);
             <td><?php echo $book['author']; ?></td>
             <td><?php echo substr($book['description'], 0, 100) . '...'; ?></td>
             <td><?php echo $book['category']; ?></td>
-            
+            <td><?php echo $book['sub_category']; ?></td>
             <td>
                 <?php if ($book['pdf_path']): ?>
                     <a href="<?php echo $book['pdf_path']; ?>" target="_blank" class="a">Baca PDF</a>

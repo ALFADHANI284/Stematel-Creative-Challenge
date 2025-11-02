@@ -55,13 +55,16 @@ $user_logged_in = isset($_SESSION['user']);
         <p><strong>Stok Tersedia:</strong> <?= intval($book['stock']) ?> buku</p>
 
         <?php if ($user_logged_in): ?>
-            <?php if ($book['stock'] > 0): ?>
-                <a href="pinjam-buku.php?book_id=<?= $book['id'] ?>" class="btn read-btn">Pinjam & Baca Buku</a>
-            <?php else: ?>
-                <p style="color: red;"><strong>Stok habis. Tidak dapat dipinjam saat ini.</strong></p>
-            <?php endif; ?>
+            <div style="margin-top: 20px;">
+                <?php if ($book['stock'] > 0): ?>
+                    <a href="../baca/baca-buku.php?id=<?= $book['id'] ?>" class="btn read-btn">📖 Baca Sekarang</a>
+                    <a href="../pinjam/pinjam-buku.php?id=<?= $book['id'] ?>" class="btn pinjam-btn" style="margin-left: 10px;">📚 Pinjam Buku</a>
+                <?php else: ?>
+                    <p style="color: red; margin-top: 10px;"><strong>Stok habis. Tidak dapat dibaca atau dipinjam.</strong></p>
+                <?php endif; ?>
+            </div>
         <?php else: ?>
-            <p><a href="../php/login.php" class="btn">Login untuk membaca</a></p>
+            <p><a href="../php/login.php" class="btn">Login untuk mengakses</a></p>
         <?php endif; ?>
     </div>
 </div>

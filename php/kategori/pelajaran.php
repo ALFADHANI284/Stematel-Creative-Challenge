@@ -1,6 +1,5 @@
 <?php
 session_start();
-
 ?>
 
 <!DOCTYPE html>
@@ -11,82 +10,74 @@ session_start();
   <title>Pelajaran - Page Station</title>
   <link rel="stylesheet" href="../../css/kategori.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
-  <script src="../../js/script.js" defer>
-        const toggleButton = document.querySelector('.mode-toggle');
-        toggleButton.addEventListener('click', () => {
-            document.body.classList.toggle('dark-mode');
-        });
-    </script>
+  <script defer>
+    document.addEventListener('DOMContentLoaded', function () {
+      const toggleButton = document.querySelector('.mode-toggle');
+      toggleButton.addEventListener('click', () => {
+        document.body.classList.toggle('dark-mode');
+      });
+    });
+  </script>
 </head>
 <body>
 
-<!-- Top Icons -->
- <!-- Icons di Pojok Kanan Atas -->
- <div class="top-icons">
-        <i class="fas fa-moon mode-toggle"></i>
-        <a href="../profile.php"><i class="fas fa-user-circle profile-icon"></i></a>
-    </div>
-    
-    <!-- Sidebar -->
-    <input type="checkbox" id="check">
-    <label for="check">
-        <i class="fas fa-bars" id="btn"></i>
-        <i class="fas fa-times" id="cancel"></i>
-    </label>
-    <div class="sidebar">
-        <img src="../../image/pagestationblue.png" alt="Logo">
-        <ul>
-            <li><a href="../../index.php"><i class="fas fa-qrcode"></i>Home</a></li>
-            <li><a href="../../learn-more.html"><i class="far fa-question-circle"></i>About us</a></li>
-            <li><a href="../../learn-more.html"><i class="far fa-envelope"></i>Contact us</a></li>
-            <li><a href="../rak-pinjam.php"><i class="fas fa-calendar-week"></i>Rak pinjam</a></li>
-        </ul>
-    </div>
 
-    <!-- Main Content -->
-    <section class="content">
-        <!-- Search Bar -->
-        <div class="search-bar">
-            <input type="text" placeholder="Cari sesuatu yang keren">
-            <i class="fas fa-search"></i>
+<!-- Sidebar -->
+<input type="checkbox" id="check">
+<label for="check">
+  <i class="fas fa-bars" id="btn"></i>
+  <i class="fas fa-times" id="cancel"></i>
+</label>
+<div class="sidebar">
+    <img src="../../image/pagestationblue.png" alt="Logo">
+    <ul>
+        <li><a href="../../index.php"><i class="fas fa-qrcode"></i>Home</a></li>
+        <li><a href="../../html/learn-more.html"><i class="far fa-question-circle"></i>About us</a></li>
+        <li><a href="../../html/learn-more.html"><i class="far fa-envelope"></i>Contact us</a></li>
+        <li><a href="../pinjam/rak-pinjam.php"><i class="fas fa-calendar-week"></i>Rak pinjam</a></li>
+    </ul>
+</div>
+
+<!-- Main Content -->
+<section class="content">
+  <div class="white-boxes">
+    <div class="kategori">
+      <h3>Pelajaran</h3>
+      <div class="jenjang-container">
+
+        <!-- SD -->
+        <div class="jenjang-box">
+          <h4>SD</h4>
+          <div class="kelas-container">
+            <?php for ($i = 1; $i <= 6; $i++): ?>
+              <a href="kelas.php?jenjang=SD&kelas=<?php echo $i; ?>" class="kelas-item">Kelas <?php echo $i; ?></a>
+            <?php endfor; ?>
+          </div>
         </div>
 
-        <div class="white-boxes">
-        <div class="kategori">
-        <h3>Pelajaran</h3>
-     <div class="jenjang-container">
-      
-      <!-- SD -->
-      <div class="jenjang-box">
-        <h4>SD</h4>
-        <div class="kelas-container">
-          <?php for ($i = 1; $i <= 6; $i++): ?>
-            <a href="kelas.php?jenjang=SD&kelas=<?php echo $i; ?>" class="kelas-item">Kelas <?php echo $i; ?></a>
-          <?php endfor; ?>
+        <!-- SMP -->
+        <div class="jenjang-box">
+          <h4>SMP</h4>
+          <div class="kelas-container">
+            <?php for ($i = 7; $i <= 9; $i++): ?>
+              <a href="kelas.php?jenjang=SMP&kelas=<?php echo $i; ?>" class="kelas-item">Kelas <?php echo $i; ?></a>
+            <?php endfor; ?>
+          </div>
         </div>
-      </div>
 
-      <!-- SMP -->
-      <div class="jenjang-box">
-        <h4>SMP</h4>
-        <div class="kelas-container">
-          <?php for ($i = 7; $i <= 9; $i++): ?>
-            <a href="kelas.php?jenjang=SMP&kelas=<?php echo $i; ?>" class="kelas-item">Kelas <?php echo $i; ?></a>
-          <?php endfor; ?>
+        <!-- SMA/SMK -->
+        <div class="jenjang-box">
+          <h4>SMA/SMK</h4>
+          <div class="kelas-container">
+            <?php for ($i = 10; $i <= 12; $i++): ?>
+              <a href="kelas.php?jenjang=SMA/SMK&kelas=<?php echo $i; ?>" class="kelas-item">Kelas <?php echo $i; ?></a>
+            <?php endfor; ?>
+          </div>
         </div>
-      </div>
 
-      <!-- SMA/SMK -->
-      <div class="jenjang-box">
-        <h4>SMA/SMK</h4>
-        <div class="kelas-container">
-          <?php for ($i = 10; $i <= 12; $i++): ?>
-            <a href="kelas.php?jenjang=SMA/SMK&kelas=<?php echo $i; ?>" class="kelas-item">Kelas <?php echo $i; ?></a>
-          <?php endfor; ?>
-        </div>
       </div>
     </div>
-     </div>
+  </div>
 </section>
 
 <script>

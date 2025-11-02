@@ -19,15 +19,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     $pdf_path = null;
     if (isset($_FILES['pdf_file']) && $_FILES['pdf_file']['error'] == 0) {
-        $pdf_filename = basename($_FILES['pdf_file']['name']);
-        $pdf_path = 'uploads/pdfs/' . $pdf_filename;
-        if (!is_dir('uploads/pdfs')) mkdir('uploads/pdfs', 0777, true);
-        move_uploaded_file($_FILES['pdf_file']['tmp_name'], $pdf_path);
+        $pdf_filename = time() . '-' . basename($_FILES['pdf_file']['name']);
+        $pdf_path = $pdf_filename;
+       $protected_dir = __DIR__ . '/uploads/protected_pdfs/';
+if (!is_dir($protected_dir)) mkdir($protected_dir, 0777, true);
+move_uploaded_file($_FILES['pdf_file']['tmp_name'], $protected_dir . $pdf_filename);
     }
 
     $cover_path = null;
     if (isset($_FILES['cover_image']) && $_FILES['cover_image']['error'] == 0) {
-        $cover_filename = basename($_FILES['cover_image']['name']);
+        $cover_filename = time() . '-' . basename($_FILES['cover_image']['name']);
         if (!is_dir('uploads/covers')) mkdir('uploads/covers', 0777, true);
         move_uploaded_file($_FILES['cover_image']['tmp_name'], 'uploads/covers/' . $cover_filename);
         $cover_path = $cover_filename;
@@ -68,7 +69,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <option value="Self Development">Self Development</option>
     </select>
 
-    <!-- Sub-Kategori -->
     <div id="subkategori-fields" style="display:none;">
         <label>Sub-Kategori</label>
         <select name="sub_category" id="sub_category">
@@ -76,7 +76,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         </select>
     </div>
 
-    <!-- Jenjang & Kelas (Pelajaran) -->
     <div id="pelajaran-fields" style="display:none;">
         <select name="jenjang" id="jenjang">
             <option value="">Pilih Jenjang</option>
@@ -102,7 +101,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 </form>
 
 <script>
-// Mapping sub-kategori
 const subCategoryMap = {
     'Novel': ['Romance', 'Horror', 'Comedy', 'Fantasy', 'Mystery'],
     'Filsafat': ['Filsafat Agama', 'Filsafat Ilmu'],
@@ -118,7 +116,6 @@ const pelajaranFields = document.getElementById('pelajaran-fields');
 categorySelect.addEventListener('change', function () {
     const selected = this.value;
 
-    // Subkategori
     const options = subCategoryMap[selected] || [];
     subCategorySelect.innerHTML = '<option value="">Pilih Sub-Kategori</option>';
     options.forEach(sub => {
@@ -129,16 +126,14 @@ categorySelect.addEventListener('change', function () {
     });
     subCategoryDiv.style.display = options.length > 0 ? 'block' : 'none';
 
-    // Jenjang
     pelajaranFields.style.display = selected === 'Pelajaran' ? 'block' : 'none';
 });
 
-// Kelas berdasarkan jenjang
 document.getElementById('jenjang').addEventListener('change', function () {
     const jenjang = this.value;
     const kelas = document.getElementById('kelas');
     kelas.innerHTML = '<option value="">Pilih Kelas</option>';
-    let jumlah = jenjang === 'SD' ? 6 : (jenjang === 'SMP' ? 3 : 3);
+    let jumlah = jenjang === 'SD' ? 6 : 3;
     let start = jenjang === 'SD' ? 1 : (jenjang === 'SMP' ? 7 : 10);
     for (let i = 0; i < jumlah; i++) {
         const option = document.createElement('option');

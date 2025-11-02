@@ -12,7 +12,7 @@ if (!isset($_GET['id'])) {
     exit();
 }
 
-$book_id = $_GET['id'];
+$book_id = intval($_GET['id']);
 
 $stmt = $conn->prepare("SELECT * FROM books WHERE id = ?");
 $stmt->bind_param("i", $book_id);
@@ -31,17 +31,27 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $kelas = ($kelas === '' || !is_numeric($kelas)) ? null : intval($kelas);
     $stock = intval($_POST['stock']);
 
+    // PDF Handling
     $pdf_path = $_POST['existing_pdf'];
     if (isset($_FILES['pdf_file']) && $_FILES['pdf_file']['error'] == 0) {
-        $pdf_path = 'uploads/pdfs/' . basename($_FILES['pdf_file']['name']);
-        move_uploaded_file($_FILES['pdf_file']['tmp_name'], $pdf_path);
+        $filename = basename($_FILES['pdf_file']['name']);
+        $pdf_dir = 'uploads/protected_pdfs/';
+        if (!is_dir($pdf_dir)) mkdir($pdf_dir, 0777, true);
+        $new_path = $pdf_dir . $filename;
+        if (move_uploaded_file($_FILES['pdf_file']['tmp_name'], $new_path)) {
+            $pdf_path = $filename; // simpan hanya nama file
+        }
     }
 
+    // Cover Handling
     $cover_path = $_POST['existing_cover'];
     if (isset($_FILES['cover_image']) && $_FILES['cover_image']['error'] == 0) {
         $cover_filename = basename($_FILES['cover_image']['name']);
-        move_uploaded_file($_FILES['cover_image']['tmp_name'], 'uploads/covers/' . $cover_filename);
-        $cover_path = $cover_filename;
+        $cover_dir = 'uploads/covers/';
+        if (!is_dir($cover_dir)) mkdir($cover_dir, 0777, true);
+        if (move_uploaded_file($_FILES['cover_image']['tmp_name'], $cover_dir . $cover_filename)) {
+            $cover_path = $cover_filename;
+        }
     }
 
     $stmt = $conn->prepare("UPDATE books SET title=?, author=?, description=?, pdf_path=?, category=?, sub_category=?, cover_image=?, jenjang=?, kelas=?, stock=? WHERE id=?");
@@ -52,6 +62,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     exit();
 }
 ?>
+
+<!-- HTML & form tidak berubah, cukup pastikan <input type="file" name="pdf_file"> tetap ada -->
 
 <!DOCTYPE html>
 <html lang="id">

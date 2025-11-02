@@ -16,10 +16,10 @@ session_start();
 <body>
 
 <!-- Top Icons -->
-<div class="top-icons">
+<!-- <div class="top-icons">
     <i class="fas fa-moon mode-toggle"></i>
     <a href="../profile.php"><i class="fas fa-user-circle profile-icon"></i></a>
-</div>
+</div> -->
 
 <!-- Sidebar -->
 <input type="checkbox" id="check">
@@ -31,12 +31,11 @@ session_start();
     <img src="../../image/pagestationblue.png" alt="Logo">
     <ul>
         <li><a href="../../index.php"><i class="fas fa-qrcode"></i>Home</a></li>
-        <li><a href="../../learn-more.html"><i class="far fa-question-circle"></i>About us</a></li>
-        <li><a href="../../learn-more.html"><i class="far fa-envelope"></i>Contact us</a></li>
-        <li><a href="../rak-pinjam.php"><i class="fas fa-calendar-week"></i>Rak pinjam</a></li>
+        <li><a href="../../html/learn-more.html"><i class="far fa-question-circle"></i>About us</a></li>
+        <li><a href="../../html/learn-more.html"><i class="far fa-envelope"></i>Contact us</a></li>
+        <li><a href="../pinjam/rak-pinjam.php"><i class="fas fa-calendar-week"></i>Rak pinjam</a></li>
     </ul>
 </div>
-
 <!-- Main Content -->
 <section class="content">
     <div class="white-boxes">

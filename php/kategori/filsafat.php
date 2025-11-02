@@ -9,44 +9,14 @@ session_start();
     <title>Filsafat - Page Station</title>
     <link rel="stylesheet" href="../../css/kategori.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
-    <style>
-        .subkategori-container {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 20px;
-            padding: 20px;
-            justify-content: center;
-        }
-
-        .subkategori-box {
-            width: 140px;
-            height: 120px;
-            border: 2px solid #337ab7;
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 18px;
-            font-weight: bold;
-            background-color: white;
-            transition: 0.3s;
-            text-decoration: none;
-            color: black;
-        }
-
-        .subkategori-box:hover {
-            background-color: #e6f0ff;
-            transform: scale(1.05);
-        }
-    </style>
 </head>
 <body>
 
 <!-- Top Icons -->
-<div class="top-icons">
+<!-- <div class="top-icons">
     <i class="fas fa-moon mode-toggle"></i>
     <a href="../profile.php"><i class="fas fa-user-circle profile-icon"></i></a>
-</div>
+</div> -->
 
 <!-- Sidebar -->
 <input type="checkbox" id="check">

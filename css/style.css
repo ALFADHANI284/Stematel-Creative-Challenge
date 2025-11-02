@@ -27,7 +27,7 @@ body {
 
 .top-icons .mode-toggle,
 .top-icons .profile-icon {
-    font-size: 40px;
+    font-size: 50px;
     color: #1B6DB2;
     cursor: pointer;
     transition: color 0.3s;
@@ -85,39 +85,28 @@ li:hover a {
     display: none;
 }
 
-label #btn {
+label #btn, label #cancel {
     position: fixed;
+    font-size: 30px;
+    background: transparent;
+    color: #1B6DB2;
+    width: 40px;
+    height: 40px;
+    text-align: center;
+    line-height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 1001;
+}
+
+label #btn {
     left: 20px;
     top: 25px;
-    font-size: 30px;
-    background: #04233100;
-    color: #1B6DB2;
-    width: 40px;
-    height: 40px;
-    text-align: center;
-    line-height: 40px;
-    border-radius: 50%;
-    cursor: pointer;
-    z-index: 1001;
 }
 
 label #cancel {
-    position: fixed;
     left: 190px;
     top: 20px;
-    font-size: 30px;
-    background: #04233100;
-    color: #1B6DB2;
-    width: 40px;
-    height: 40px;
-    text-align: center;
-    line-height: 40px;
-    border-radius: 50%;
-    cursor: pointer;
-    z-index: 1001;
-}
-
-label #cancel {
     opacity: 0;
     pointer-events: none;
 }
@@ -148,262 +137,29 @@ label #cancel {
 
 /* Search Bar */
 .search-bar {
-    margin-left: 3%;
-    width: 88%;
+    margin-left: 8rem;
+    width: 80%;
     display: flex;
     align-items: center;
     background: #fff;
     padding: 10px 20px;
     border-radius: 20px;
     box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-    margin-bottom: 20px;
+    margin-bottom: 2rem;
 }
 
 .search-bar input {
     width: 100%;
-    border: 1px solid #1B6DB2; /* Add border */
-    border-radius: 5px; /* Rounded corners */
-    padding: 10px; /* Increase padding */
-    font-size: 16px; /* Adjust font size */
+    border: 1px solid #1B6DB2;
+    border-radius: 5px;
+    padding: 10px;
+    font-size: 16px;
     outline: none;
 }
 
 .search-bar i {
     color: #888;
     cursor: pointer;
-}
-
-/* Welcome Banner */
-.welcome-banner {
-    background: #1B6DB2;
-    color: white;
-    box-shadow: 0 4px 8px rgba(0,     0, 0.1);
-    border-radius: 15px;
-    padding: 30px;
-    text-align: center;
-    margin-bottom: 20px;
-    width: 97%;
-    height: auto; /* Allow height to adjust */
-    margin-left: 3%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-}
-
-.welcome-banner h2 {
-    margin-bottom: 10px;
-}
-
-.welcome-banner p {
-    margin-bottom: 20px;
-}
-
-/* Logo Buku */
-.welcome-banner img.banner-image {
-    width: 120px;
-    height: auto;
-}
-
-/* Tombol Learn More */
-.welcome-banner button {
-    background: #1B6DB2; /* Change background color */
-    border: none; /* Remove border */
-    border-radius: 5px; /* Rounded corners */
-    color: #ffffff; /* White text */
-    padding: 10px 20px;
-    cursor: pointer;
-    margin-top: 20px;
-    font-weight: 600;
-    transition: background 0.3s; /* Smooth transition */
-}
-
-.welcome-banner button:hover {
-    background: #0e4a7a; /* Darker shade on hover */
-}
-
-/* White Boxes */
-.white-boxes {
-    display: flex; /* Arrange boxes in a row */
-    margin-top: 20px;
-}
-
-.a {
-    text-decoration: none;
-    color: #1B6DB2;
-}
-
-.kategori {
-    background-color: white;
-    border-radius: 8px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    padding: 20px;
-    width: 100%; /* Make kategori box full width */
-    max-width: 1000px; /* Set a max width */
-    height: auto; /* Adjust height as needed */
-    margin-left: 3%;
-    text-align: left;
-}
-
-.category-container {
-    display: flex;
-    flex-wrap: wrap; /* Allows items to wrap to the next line if necessary */
-    justify-content: space-between; /* Space between items */
-}
-
-.category-box {
-    border: 2px solid #1B6DB2;
-    background-color: white;
-    border-radius: 20px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    padding: 20px;
-    flex: 1 1 calc(30% - 20px); /* Pastikan semua box memiliki lebar yang sama */
-    margin: 10px; /* Tambahkan margin untuk spasi */
-    text-align: center;
-    height: 200px; /* Tetapkan tinggi tetap untuk semua box */
-    display: flex; /* Gunakan flexbox untuk konten di dalam box */
-    flex-direction: column; /* Atur konten secara vertikal */
-    justify-content: center; /* Pusatkan konten secara vertikal */
-}
-
-/* Gambar kategori */
-.category-image {
-    width: 60%; /* Atur lebar gambar agar responsif */
-    height: auto; /* Pertahankan rasio aspek */
-    margin-bottom: 10px; /* Spasi antara gambar dan teks */
-}
-
-.right-boxes {
-    display: flex;
-    flex-direction: column; /* Stack box 2 above box 3 */
-    margin-left: 20px; /* Space between kategori and right boxes */
-    flex: 1; /* Take remaining space */
-}
-
-.golongan {
-    background-color: white;
-    border-radius: 8px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    padding: 20px;
-    height: 165px; /* Adjust height as needed */
-    text-align: center;
-}
-
-.putih {
-    margin-top: 20px;
-    background-color: white;
-    border-radius: 8px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    padding: 20px;
-    height: 165px; /* Adjust height as needed */
-    text-align: center;
-}
-
-/* Dark Mode Styles */
-body.dark-mode {
-    background-color: #121212; /* Latar belakang gelap */
-    color: #e0e0e0; /* Warna teks terang */
-}
-
-.dark-mode .welcome-banner {
-    background: #1B6DB2;
-}
-
-.dark-mode .kategori, /* Mengubah warna kategori */
-.dark-mode .right-boxes > div { /* Mengubah warna box 2 dan box 3 */
-    background-color: #1e1e1e; /* Latar belakang gelap untuk box */
-    color: #e0e0e0; /* Warna teks terang */
-}
-
-.dark-mode .category-box {
-    background-color: #1e1e1e; /* Latar belakang gelap untuk box */
-    color: #e0e0e0; /* Warna teks terang */
-}
-
-.dark-mode .sidebar {
-    background-color: #1e1e1e; /* Latar belakang gelap untuk sidebar */
-    color: #e0e0e0; /* Warna teks terang di sidebar */
-}
-
-.dark-mode .sidebar ul a {
-    color: #e0e0e0; /* Warna teks link di sidebar */
-}
-
-.dark-mode .search-bar {
-    background: #333333; /* Latar belakang gelap untuk search bar */
-    color: #e0e0e0; /* Warna teks terang di search bar */
-}
-
-.dark-mode .search-bar input {
-    background: #44444400; /* Latar belakang input di search bar */
-    color: #e0e0e0; /* Warna teks terang di input */
-}
-
-
-.dark-mode .search-bar {
-    background: #333333; /* Latar belakang gelap untuk search bar */
-    color: #e0e0e0; /* Warna teks terang di search bar */
-}
-
-.dark-mode .search-bar input {
-    background: #44444400; /* Latar belakang input di search bar */
-    color: #e0e0e0; /* Warna teks terang di input */
-}
-
-.dark-mode .welcome-banner button {
-    background: #e0e0e000; /* Warna latar belakang tombol di mode gelap */
-    color: #ffffff; /* Warna teks tombol */
-}
-
-.dark-mode .welcome-banner button:hover {
-    background: #ffffff00; /* Warna latar belakang tombol saat hover */
-}
-
-/* Responsive Styles */
-@media only screen and (max-width: 768px) {
-    .top-icons {
-        flex-direction: column; /* Stack icons vertically */
-        align-items: flex-start; /* Align to the start */
-    }
-
-    .sidebar {
-        width: 80%; /* Make sidebar wider on smaller screens */
-    }
-
-    .welcome-banner {
-        height: auto; /* Allow height to adjust */
-        padding: 20px; /* Reduce padding */
-    }
-
-    .search-bar {
-        width: 95%; /* Make search bar wider */
-    }
-
-    .white-boxes {
-        flex-direction: column; /* Stack boxes vertically */
-    }
-
-    .right-boxes {
-        margin-left: 0; /* Remove left margin */
-    }
-}
-
-@media only screen and (max-width: 480px) {
-    .top-icons {
-        right: 10px; /* Adjust position for smaller screens */
-    }
-
-    .category-box {
-        flex: 1 1 calc(100% - 20px); /* Full width on small screens */
-    }
-
-    .welcome-banner h2 {
-        font-size: 1.5em; /* Adjust font size */
-    }
-
-    .welcome-banner p {
-        font-size: 1em; /* Adjust font size */
-    }
 }
 
 .search-bar form {
@@ -413,7 +169,6 @@ body.dark-mode {
 }
 
 .search-bar input[type="text"] {
-    display: flex;
     flex: 1;
     padding: 10px;
     border: 1px solid #ccc;
@@ -434,61 +189,378 @@ body.dark-mode {
     background-color: #0056b3;
 }
 
-
-/* Styling dropdown suggestion */
-.suggestion-box {
-    margin-top: 8.5rem;
-    position: absolute;
-    background: white;
-    border: 1px solid #ccc;
-    width: 76rem;
-    z-index: 1000;
-    border-radius: 6px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+/* Banner */
+.welcome-banner {
+    background: #1B6DB2;
+    color: white;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    border-radius: 15px;
+    padding: 30px;
+    text-align: center;
+    margin-top: 1rem;
+    margin-bottom: 20px;
+    width: 97%;
+    height: auto;
+    margin-left: 3%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
 }
 
+.welcome-banner h2 {
+    margin-bottom: 10px;
+}
 
-.suggestion-item {
+.welcome-banner p {
+    margin-bottom: 20px;
+}
 
-    padding: 10px;
+.welcome-banner img.banner-image {
+    width: 120px;
+    height: auto;
+}
+
+.welcome-banner button {
+    background: #1B6DB2;
+    border: none;
+    border-radius: 5px;
+    color: #ffffff;
+    padding: 10px 20px;
     cursor: pointer;
+    margin-top: 20px;
+    font-weight: 600;
+    transition: background 0.3s;
+}
+
+.welcome-banner button:hover {
+    background: #0e4a7a;
+}
+
+/* Kategori */
+.white-boxes {
+    display: flex;
+    margin-top: 20px;
+}
+
+.kategori {
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    width: 100%;
+    max-width: 1000px;
+    height: auto;
+    margin-left: 3%;
+    text-align: left;
+}
+
+.category-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+
+.category-box {
+    border: 2px solid #1B6DB2;
+    background-color: white;
+    border-radius: 20px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    flex: 1 1 calc(30% - 20px);
+    margin: 10px;
+    text-align: center;
+    min-height: 200px;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.category-image {
+    width: 50%;
+    height: auto;
+}
+
+.right-boxes {
+    display: flex;
+    flex-direction: column;
+    margin-left: 20px;
+    flex: 1;
+}
+
+.golongan {
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    height: 20.2rem;
+    text-align: center;
+}
+
+.golongan p {
+    text-align: left;
+    font-size: 20px;
+}
+
+.putih{
+     background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    height: 32.2rem;
+    text-align: center;
+    margin-top: 1rem;
+}
+.judul {
+    font-size: 1rem;
+    font-weight: bold;
+    color: #1B6DB2;
+    margin-top: 8px;
+    text-align: center;
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* RESPONSIF */
+@media (max-width: 1024px) {
+    .search-bar {
+        margin: 0 auto;
+        width: 90%;
+    }
+
+    .category-container {
+        justify-content: center;
+    }
+
+    .category-box {
+        flex: 1 1 calc(45% - 20px);
+    }
+
+    .self-development {
+        margin-left: 0;
+        width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    .top-icons {
+        position: static;
+        flex-direction: row;
+        justify-content: flex-end;
+    }
+
+    label #btn, label #cancel {
+        top: 15px;
+        left: 10px;
+        z-index: 9999;
+    }
+
+    .search-bar form {
+        width: 100%;
+    }
+
+    .white-boxes {
+        flex-direction: column;
+    }
+
+    .category-box {
+        flex: 1 1 calc(100% - 20px);
+    }
+
+    .welcome-banner {
+        margin: 0 auto;
+        width: 90%;
+    }
+
+    .sidebar {
+        width: 100%;
+        z-index: 999;
+    }
+
+    #check:checked ~ .content {
+        margin-left: 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .top-icons .profile-icon {
+        font-size: 30px;
+    }
+
+    .welcome-banner h2 {
+        font-size: 1.2em;
+    }
+
+    .welcome-banner p {
+        font-size: 0.9em;
+    }
+
+    .search-bar input[type="text"] {
+        font-size: 14px;
+        padding: 8px;
+    }
+
+    .search-bar button {
+        padding: 8px 12px;
+        font-size: 14px;
+    }
+
+    .category-image {
+        width: 70%;
+    }
+
+    .judul {
+        font-size: 0.85rem;
+        white-space: normal;
+        overflow-wrap: break-word;
+    }
+}
+
+/* DARK MODE */
+body.dark-mode {
+    background-color: #121212;
+    color: #e0e0e0;
+}
+
+.dark-mode .welcome-banner {
+    background: #1B6DB2;
+}
+
+.dark-mode .kategori,
+.dark-mode .right-boxes > div,
+.dark-mode .category-box,
+.dark-mode .sidebar {
+    background-color: #1e1e1e;
+    color: #e0e0e0;
+}
+
+.dark-mode .sidebar ul a {
+    color: #e0e0e0;
+}
+
+.dark-mode .search-bar {
+    background: #333333;
+    color: #e0e0e0;
+}
+
+.dark-mode .search-bar input {
+    background: #44444400;
+    color: #e0e0e0;
+}
+
+.dark-mode .welcome-banner button {
+    background: #e0e0e000;
+    color: #ffffff;
+}
+
+.dark-mode .welcome-banner button:hover {
+    background: #ffffff00;
+}
+
+.suggestion-box {
+    position: absolute;
+    margin-top: 5rem;
+    background: #fff;
+    border: 1px solid #ccc;
+    max-height: 250px;
+    overflow-y: auto;
+    width: 71.8%;
+    z-index: 999;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+.suggestion-box ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.suggestion-box li {
+    padding: 10px;
     border-bottom: 1px solid #eee;
 }
 
-.suggestion-item:hover {
+.suggestion-box li a {
+    text-decoration: none;
+    color: #333;
+    display: block;
+}
+
+.suggestion-box li:hover {
     background-color: #f0f0f0;
 }
 
-.suggestion-title {
-    font-weight: bold;
+.no-result {
+    padding: 10px;
+    color: #999;
+}
+@media (max-width: 768px) {
+    .top-icons {
+        position: relative;
+        flex-direction: row;
+        justify-content: flex-end;
+        top: 10px;
+        right: 10px;
+        gap: 10px;
+    }
+
+    .right-boxes {
+        margin-left: 0;
+        margin-top: 20px;
+        width: 100%;
+    }
+
+    .golongan,
+    .putih {
+        height: auto;
+        margin-top: 10px;
+    }
 }
 
-.suggestion-author {
-    font-style: italic;
-    font-size: 0.9em;
-    color: #555;
+@media (max-width: 480px) {
+    .top-icons {
+        flex-direction: column;
+        align-items: flex-end;
+        right: 10px;
+    }
+
+    .top-icons .mode-toggle,
+    .top-icons .profile-icon {
+        font-size: 35px;
+    }
+
+    .golongan,
+    .putih {
+        padding: 15px;
+        font-size: 0.95rem;
+        height: auto;
+    }
+
+    .welcome-banner h2 {
+        font-size: 1.1rem;
+    }
+
+    .welcome-banner p {
+        font-size: 0.9rem;
+    }
 }
 
-.suggestion-description {
-    font-size: 0.85em;
-    color: #666;
-}
+@media (max-width: 768px) {
+    .sidebar {
+        left: -100%;
+        height: 100vh;
+        background-color: #FBFBFB;
+    }
 
+    #check:checked ~ .sidebar {
+        left: 100;
+    }
 
-.suggestion-author-item {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 8px 10px;
-    cursor: pointer;
-}
-
-.suggestion-author-item img {
-    width: 30px;
-    height: 30px;
-    border-radius: 50%;
-}
-
-.suggestion-author-item:hover {
-    background-color: #f0f0f0;
+    #check:checked ~ .content {
+        margin-left: 0 !important;
+    }
 }

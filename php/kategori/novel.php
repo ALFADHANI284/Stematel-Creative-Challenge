@@ -9,42 +9,11 @@ session_start();
     <title>Novel - Page Station</title>
     <link rel="stylesheet" href="../../css/kategori.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
-    <style>
-        .subkategori-container {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 20px;
-            padding: 20px;
-            justify-content: center;
-        }
-
-        .subkategori-box {
-            width: 140px;
-            height: 120px;
-            border: 2px solid #337ab7;
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 18px;
-            font-weight: bold;
-            background-color: white;
-            transition: 0.3s;
-            text-decoration: none;
-            color: black;
-        }
-
-        .subkategori-box:hover {
-            background-color: #e6f0ff;
-            transform: scale(1.05);
-        }
-    </style>
 </head>
 <body>
 
 <!-- Top Icons -->
 <div class="top-icons">
-    <i class="fas fa-moon mode-toggle"></i>
     <a href="../profile.php"><i class="fas fa-user-circle profile-icon"></i></a>
 </div>
 
@@ -58,9 +27,9 @@ session_start();
     <img src="../../image/pagestationblue.png" alt="Logo">
     <ul>
         <li><a href="../../index.php"><i class="fas fa-qrcode"></i>Home</a></li>
-        <li><a href="../../learn-more.html"><i class="far fa-question-circle"></i>About us</a></li>
-        <li><a href="../../learn-more.html"><i class="far fa-envelope"></i>Contact us</a></li>
-        <li><a href="../rak-pinjam.php"><i class="fas fa-calendar-week"></i>Rak pinjam</a></li>
+        <li><a href="../../html/learn-more.html"><i class="far fa-question-circle"></i>About us</a></li>
+        <li><a href="../../html/learn-more.html"><i class="far fa-envelope"></i>Contact us</a></li>
+        <li><a href="../pinjam/rak-pinjam.php"><i class="fas fa-calendar-week"></i>Rak pinjam</a></li>
     </ul>
 </div>
 
