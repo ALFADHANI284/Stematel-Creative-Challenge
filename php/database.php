@@ -1,7 +1,7 @@
 <?php
 $host = "localhost";
-$user = "page-station";
-$password = "alamarekh1006";
+$user = "root";
+$password = "";
 $dbname = "page-station-db";
 
 $conn = new mysqli($host, $user, $password, $dbname);

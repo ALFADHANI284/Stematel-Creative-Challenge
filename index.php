@@ -4,7 +4,7 @@ include('php/database.php');
 
 if (isset($_SESSION['user'])) {
    $user_id = isset($_SESSION['user']['id']) ? $_SESSION['user']['id'] : null;
-    $check_block = $conn->prepare("SELECT is_blocked FROM users WHERE id = ?");
+    $check_block = $conn->prepare("SELECT is_blocked FROM users WHERE email = ?");
     $check_block->bind_param("i", $user_id);
     $check_block->execute();
     $result = $check_block->get_result();
