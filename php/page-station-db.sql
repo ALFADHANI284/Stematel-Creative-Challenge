@@ -3,9 +3,9 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: May 25, 2025 at 11:06 AM
+-- Generation Time: Nov 03, 2025 at 08:55 AM
 -- Server version: 8.0.30
--- PHP Version: 8.1.10
+-- PHP Version: 8.3.26
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -33,21 +33,28 @@ CREATE TABLE `books` (
   `cover_image` varchar(255) DEFAULT NULL,
   `stock` int DEFAULT '0',
   `category` varchar(100) NOT NULL,
+  `sub_category` varchar(255) DEFAULT NULL,
   `author` varchar(255) DEFAULT NULL,
-  `description` varchar(255) DEFAULT NULL,
+  `description` text,
   `pdf_path` varchar(255) DEFAULT NULL,
   `jenjang` varchar(255) DEFAULT NULL,
   `kelas` varchar(255) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
+-- --------------------------------------------------------
+
 --
--- Dumping data for table `books`
+-- Table structure for table `rak_pinjam`
 --
 
-INSERT INTO `books` (`id`, `title`, `cover_image`, `stock`, `category`, `author`, `description`, `pdf_path`, `jenjang`, `kelas`) VALUES
-(1, 'adsadasd', 'uploads/covers/Lmk_brt  [0321].jpg', 123, 'Pelajaran', 'rafi', 'adadawdwefqwa', 'uploads/pdfs/sunan ampel.pdf', 'SMP', '7'),
-(2, 'Macskdsakd', 'uploads/covers/Atomic Habits (1).jpg', 11, 'Self Development', 'addsdasda', 'sadasdadad', 'uploads/pdfs/sunan ampel.pdf', '', '0'),
-(3, 'TEST ', 'uploads/covers/Atomic Habits.jpg', 12, 'Self Development', 'SAYA', 'ADADASDSADABAJINGAN SDADASDASDA ', 'uploads/pdfs/sunan ampel.pdf', '', '0');
+CREATE TABLE `rak_pinjam` (
+  `book_id` int NOT NULL,
+  `buku_id` int NOT NULL,
+  `user_id` int NOT NULL,
+  `tanggal_pinjam` date DEFAULT NULL,
+  `tanggal_kembali` date DEFAULT NULL,
+  `status` varchar(50) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 -- --------------------------------------------------------
 
@@ -58,19 +65,20 @@ INSERT INTO `books` (`id`, `title`, `cover_image`, `stock`, `category`, `author`
 CREATE TABLE `users` (
   `username` varchar(255) NOT NULL,
   `email` varchar(255) NOT NULL,
-  `password` varchar(255) NOT NULL
+  `password` varchar(255) NOT NULL,
+  `is_blocked` tinyint(1) NOT NULL DEFAULT '0'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
 -- Dumping data for table `users`
 --
 
-INSERT INTO `users` (`username`, `email`, `password`) VALUES
-('amirul', '123@gmail.com', '$2y$10$lXBOHoM.eumiJGZ./m8hLOlyGscKjVgivvr5zcE2Oa.oGC0bqpWDK'),
-('Dido', 'Dido@gmail.com', '$2y$10$kPTPvl61iWiDTESt3uQhJeBRkuooDG5/9W3W.hs6ehYBxLKcSVm/2'),
-('fatkhur', 'fatkhur@gmail.com', '$2y$10$FNLF9fOI2PpdFvAIp.WKY.KzVk5mX5Q3hz7miCJnpOtrdxrbpXmvC'),
-('gusagus', 'gusagus@gmail.com', '$2y$10$1RHWgNToNdVuwrZe.wuxRevrbM/fhw/ZyvbKOSHMXYVzJFARbWfve'),
-('surya', 'suryadi@gmail.com', '$2y$10$vfzTbhXciFFvl37GRX7un.kSFNNXwnB0wqglPsmrFKXj0DfN4m8He');
+INSERT INTO `users` (`username`, `email`, `password`, `is_blocked`) VALUES
+('amirul', '123@gmail.com', '$2y$10$lXBOHoM.eumiJGZ./m8hLOlyGscKjVgivvr5zcE2Oa.oGC0bqpWDK', 0),
+('Dido', 'Dido@gmail.com', '$2y$10$kPTPvl61iWiDTESt3uQhJeBRkuooDG5/9W3W.hs6ehYBxLKcSVm/2', 0),
+('fatkhur', 'fatkhur@gmail.com', '$2y$10$FNLF9fOI2PpdFvAIp.WKY.KzVk5mX5Q3hz7miCJnpOtrdxrbpXmvC', 0),
+('gusagus', 'gusagus@gmail.com', '$2y$10$1RHWgNToNdVuwrZe.wuxRevrbM/fhw/ZyvbKOSHMXYVzJFARbWfve', 0),
+('surya', 'suryadi@gmail.com', '$2y$10$vfzTbhXciFFvl37GRX7un.kSFNNXwnB0wqglPsmrFKXj0DfN4m8He', 0);
 
 --
 -- Indexes for dumped tables
@@ -81,6 +89,13 @@ INSERT INTO `users` (`username`, `email`, `password`) VALUES
 --
 ALTER TABLE `books`
   ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `rak_pinjam`
+--
+ALTER TABLE `rak_pinjam`
+  ADD PRIMARY KEY (`book_id`),
+  ADD KEY `buku_id` (`buku_id`);
 
 --
 -- Indexes for table `users`
@@ -96,7 +111,17 @@ ALTER TABLE `users`
 -- AUTO_INCREMENT for table `books`
 --
 ALTER TABLE `books`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+
+--
+-- Constraints for dumped tables
+--
+
+--
+-- Constraints for table `rak_pinjam`
+--
+ALTER TABLE `rak_pinjam`
+  ADD CONSTRAINT `rak_pinjam_ibfk_1` FOREIGN KEY (`buku_id`) REFERENCES `books` (`id`);
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
