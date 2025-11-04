@@ -29,10 +29,11 @@ $book = $res->fetch_assoc();
 $pdf_url = 'pdf-loader.php?id=' . $book['id'];
 
 if (!$isFromPinjam) {
-    $user_id = $_SESSION['user']['id'];
-    $update = $conn->prepare("UPDATE users SET book_id = ? WHERE id = ?");
-    $update->bind_param("ii", $book['id'], $user_id);
-    $update->execute();
+    $user_email = $_SESSION['user']['email'];
+$update = $conn->prepare("UPDATE users SET book_id = ? WHERE email = ?");
+$update->bind_param("is", $book['id'], $user_email);
+$update->execute();
+
 }
 ?>
 <!DOCTYPE html>

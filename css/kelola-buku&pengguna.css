@@ -1,3 +1,4 @@
+/* ===== RESET & GLOBAL ===== */
 * {
     margin: 0;
     padding: 0;
@@ -8,103 +9,155 @@ body {
     font-family: 'Arial', sans-serif;
     background-color: #f4f4f4;
     color: #333;
+    line-height: 1.6;
 }
 
+/* ===== CONTAINERS ===== */
 .add-book-section,
 .books-section,
 .edit-book-section,
 .users-section {
-    background-color: white;
-    border-radius: 8px;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-    margin-bottom: 20px;
-    padding: 20px;
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    margin: 20px auto;
+    padding: 25px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    max-width: 1100px;
 }
 
+.add-book-section:hover,
+.books-section:hover,
+.edit-book-section:hover,
+.users-section:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+}
+
+/* ===== FORM ELEMENTS ===== */
 form {
     display: flex;
     flex-direction: column;
+    gap: 10px;
 }
 
 input[type="text"],
 input[type="file"],
 textarea,
 select {
-    padding: 10px;
-    margin: 10px 0;
+    padding: 10px 12px;
+    margin-top: 5px;
     border: 1px solid #ccc;
-    border-radius: 4px;
+    border-radius: 6px;
+    font-size: 15px;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
+input:focus,
+textarea:focus,
+select:focus {
+    outline: none;
+    border-color: #1B6DB2;
+    box-shadow: 0 0 0 2px rgba(27, 109, 178, 0.2);
+}
+
+/* ===== BUTTONS ===== */
 button {
     background-color: #1B6DB2;
     color: white;
     border: none;
-    padding: 10px;
-    border-radius: 4px;
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: 600;
     cursor: pointer;
-    transition: background-color 0.3s;
+    transition: background-color 0.3s, transform 0.1s;
 }
 
 button:hover {
     background-color: #000000;
+    transform: scale(1.03);
 }
 
+button:active {
+    transform: scale(0.98);
+}
+
+/* ===== TABLES ===== */
 table {
-    margin-top: 1rem;
+    margin-top: 1.2rem;
     width: 100%;
     border-collapse: collapse;
+    overflow: hidden;
+    border-radius: 8px;
 }
 
 th,
 td {
-    padding: 10px;
+    padding: 12px 14px;
     border: 1px solid #ddd;
     text-align: left;
+    font-size: 15px;
 }
 
 th {
     background-color: #1B6DB2;
     color: white;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
 }
 
-.a {
-    font-size: 1em;
-    text-decoration: none;
-    color: #1B6DB2;
+tr:nth-child(even) {
+    background-color: #f9f9f9;
 }
 
+/* ===== LINKS ===== */
+.a,
 .btn-tambah {
     text-decoration: none;
     color: #1B6DB2;
+    font-weight: 600;
+    transition: color 0.3s;
 }
 
+.a:hover,
+.btn-tambah:hover {
+    color: #0f4e80;
+}
+
+/* ===== TITLES ===== */
 .judul {
-    font-size: 3em;
+    font-size: 2.4em;
     text-align: center;
+    margin: 25px 0;
+    color: #1B6DB2;
 }
 
+/* ===== IMAGE PREVIEW ===== */
 img.cover-preview {
     width: 80px;
     height: 120px;
     object-fit: cover;
     border: 1px solid #ddd;
+    border-radius: 6px;
 }
 
+/* ===== ACTION BUTTONS ===== */
 .btn-block,
 .btn-unblock,
 .btn-detail {
-    padding: 6px 12px;
+    padding: 8px 14px;
     border: none;
-    border-radius: 4px;
+    border-radius: 6px;
     cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.3s, transform 0.2s;
 }
 
 .btn-block {
     background-color: rgb(255, 0, 0);
     color: white;
 }
-
 .btn-block:hover {
     background-color: #942626;
 }
@@ -113,16 +166,25 @@ img.cover-preview {
     background-color: green;
     color: white;
 }
+.btn-unblock:hover {
+    background-color: #0c6e0c;
+}
 
 .btn-detail {
     background-color: #007bff;
     color: white;
 }
-
 .btn-detail:hover {
     background-color: #37597c;
 }
 
+.btn-block:hover,
+.btn-unblock:hover,
+.btn-detail:hover {
+    transform: scale(1.05);
+}
+
+/* ===== MODAL ===== */
 .modal {
     display: none;
     position: fixed;
@@ -133,17 +195,20 @@ img.cover-preview {
     height: 100%;
     overflow: auto;
     background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(3px);
 }
 
 .modal-content {
     background: #fff;
-    margin: 10% auto;
-    padding: 20px;
+    margin: 8% auto;
+    padding: 25px;
     width: 400px;
-    max-height: 80vh;
+    max-width: 90%;
+    max-height: 85vh;
     overflow-y: auto;
-    border-radius: 8px;
+    border-radius: 10px;
     position: relative;
+    animation: fadeIn 0.3s ease;
 }
 
 .close {
@@ -152,6 +217,17 @@ img.cover-preview {
     top: 10px;
     font-size: 22px;
     cursor: pointer;
+    color: #333;
+}
+
+.close:hover {
+    color: #1B6DB2;
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
 }
 
 /* ===== RESPONSIVE TABLE ===== */
@@ -170,11 +246,19 @@ img.cover-preview {
         display: none;
     }
 
+    tr {
+        margin-bottom: 10px;
+        background: #fff;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+
     td {
         position: relative;
         padding-left: 50%;
         border: none;
-        border-bottom: 1px solid #ddd;
+        border-bottom: 1px solid #eee;
+        font-size: 14px;
     }
 
     td::before {
@@ -184,36 +268,20 @@ img.cover-preview {
         width: 45%;
         white-space: nowrap;
         font-weight: bold;
-        color: #333;
+        color: #1B6DB2;
     }
 
-    td:nth-of-type(1)::before {
-        content: "Username";
-    }
-
-    td:nth-of-type(2)::before {
-        content: "IP Address";
-    }
-
-    td:nth-of-type(3)::before {
-        content: "Buku yang Sedang Dibaca";
-    }
-
-    td:nth-of-type(4)::before {
-        content: "Buku yang Dipinjam";
-    }
-
-    td:nth-of-type(5)::before {
-        content: "Status";
-    }
-
-    td:nth-of-type(6)::before {
-        content: "Aksi";
-    }
+    td:nth-of-type(1)::before { content: "Username"; }
+    td:nth-of-type(2)::before { content: "IP Address"; }
+    td:nth-of-type(3)::before { content: "Buku yang Sedang Dibaca"; }
+    td:nth-of-type(4)::before { content: "Buku yang Dipinjam"; }
+    td:nth-of-type(5)::before { content: "Status"; }
+    td:nth-of-type(6)::before { content: "Aksi"; }
 
     .modal-content {
         width: 90%;
         margin-top: 30%;
+        padding: 20px;
     }
 
     button {
@@ -224,5 +292,28 @@ img.cover-preview {
     select,
     textarea {
         font-size: 14px;
+    }
+}
+
+/* ===== EXTRA SMALL DEVICES ===== */
+@media (max-width: 480px) {
+    .judul {
+        font-size: 1.8em;
+    }
+
+    .add-book-section,
+    .books-section,
+    .edit-book-section,
+    .users-section {
+        padding: 15px;
+    }
+
+    button {
+        width: 100%;
+    }
+
+    img.cover-preview {
+        width: 60px;
+        height: 90px;
     }
 }
