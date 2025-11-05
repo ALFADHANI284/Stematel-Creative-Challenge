@@ -20,62 +20,49 @@ $count_users = $result_count_users->fetch_assoc()['total'];
 ?>
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Dashboard</title>
     <link rel="stylesheet" href="../../css/admin.css">
+    <style>
+        
+    </style>
 </head>
+
 <body>
-
-
-
-<div class="container-1">
-
+    <!-- Sidebar -->
     <div class="sidebar">
-    <div class="sidebar-header">
-        <h2>Page Station</h2>
-    </div>
-    <ul class="sidebar-menu">
-        <li><a href="#">Dashboard</a></li>
-        <li><a href="data-buku.php">Data Buku</a></li>
-        <li><a href="data-pengguna.php">Data Pengguna</a></li>
-        <li><a href="../logout.php">Logout</a></li>
-    </ul>
-</div>
-<div class="container">
-    <h1 class="text">Dashboard</h1>
-    <!-- Your existing content goes here -->
-</div>
-    <div class="stat-box">
-    <h3><?php echo $count_books; ?></h3>
-        <p>Buku</p>
-        <a href="data-buku.php">More info</a>
+        <div class="sidebar-header">
+            <h2>Page Station</h2>
+        </div>
+        <ul class="sidebar-menu">
+            <li><a href="#">Dashboard</a></li>
+            <li><a href="data-buku.php">Data Buku</a></li>
+            <li><a href="data-pengguna.php">Data Pengguna</a></li>
+            <li><a href="../logout.php">Logout</a></li>
+        </ul>
     </div>
 
-    <div class="stat-box">
-        <h3><?php echo $count_users; ?></h3>
-        <p>Pengguna</p>
-        <a href="data-pengguna.php">More info</a>
-    </div>
+    <!-- Main content -->
+    <div class="main-content">
+        <h1>Dashboard</h1>
+        <p>Selamat datang di panel admin Page Station.</p>
 
-    <!-- <div class="stat-box">
-        <h3>3</h3>
-        <p>Sirkulasi yang sedang berjalan</p>
-        <a href="#">More info</a>
-    </div>
+        <div class="stats-container">
+            <div class="stat-box">
+                <h3><?= $count_books; ?></h3>
+                <p>Buku</p>
+                <a href="data-buku.php">More info</a>
+            </div>
 
-    <div class="category-box">
-        <h3>1</h3>
-        <p>Laporan Sirkulasi</p>
-        <a href="#">More info</a>
-    </div> -->
-</div>
-
-    <div class="container">
-        <!-- Form tambah buku -->
-       
+            <div class="stat-box">
+                <h3><?= $count_users; ?></h3>
+                <p>Pengguna</p>
+                <a href="data-pengguna.php">More info</a>
+            </div>
+        </div>
     </div>
 </body>
 </html>

@@ -57,8 +57,8 @@ $user_logged_in = isset($_SESSION['user']);
         <?php if ($user_logged_in): ?>
             <div style="margin-top: 20px;">
                 <?php if ($book['stock'] > 0): ?>
-                    <a href="../baca/baca-buku.php?id=<?= $book['id'] ?>" class="btn read-btn">📖 Baca Sekarang</a>
-                    <a href="../pinjam/pinjam-buku.php?id=<?= $book['id'] ?>" class="btn pinjam-btn" style="margin-left: 10px;">📚 Pinjam Buku</a>
+                    <a href="../baca/baca-buku.php?id=<?= $book['id'] ?>" class="btn read-btn"> Baca Sekarang</a>
+                    <!-- <a href="../pinjam/pinjam-buku.php?id=<?= $book['id'] ?>" class="btn pinjam-btn" style="margin-left: 10px;">📚 Pinjam Buku</a> -->
                 <?php else: ?>
                     <p style="color: red; margin-top: 10px;"><strong>Stok habis. Tidak dapat dibaca atau dipinjam.</strong></p>
                 <?php endif; ?>
